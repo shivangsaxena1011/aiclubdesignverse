@@ -10,6 +10,7 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DestinationsSection } from './components/DestinationsSection';
+import { UnexpectedDestinationSection } from './components/UnexpectedDestinationSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { StoriesSection } from './components/StoriesSection';
 import { AboutSection } from './components/AboutSection';
@@ -97,6 +98,8 @@ export function App() {
           onSelectDestination={setSelectedDestination}
           totalCount={DESTINATIONS.length}
         />
+
+        <UnexpectedDestinationSection />
 
         <ExperienceSection
           onExploreTheme={handleFilterAndScrollToDestinations}
