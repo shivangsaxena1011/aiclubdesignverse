@@ -39,7 +39,6 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
       alt={alt}
       width={width}
       height={height}
-      loading={priority ? undefined : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       {...(priority ? { fetchPriority: 'high' as const } : {})}
       onError={handleError}

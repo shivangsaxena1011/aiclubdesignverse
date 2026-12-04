@@ -13,89 +13,100 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   return (
     <section
       id="experiences"
-      className="border-b border-charcoal/12 bg-ivory-deep py-16 sm:py-24 lg:py-28"
+      className="border-b border-ivory/12 bg-forest py-20 text-ivory sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="grid grid-cols-1 gap-8 border-b border-charcoal/12 pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8 reveal-item">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest">
-              02 · THE WAY YOU TRAVEL
+        <div className="grid grid-cols-1 gap-8 border-b border-ivory/15 pb-10 lg:grid-cols-12 lg:items-end">
+          <div className="reveal-item lg:col-span-8">
+            <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-coral">
+              <span className="inline-block h-[1px] w-7 bg-coral" aria-hidden="true" />
+              <span>02 · THE WAY YOU TRAVEL</span>
             </p>
             <h2
-              className="font-serif font-medium tracking-[-0.02em] text-charcoal"
+              className="font-serif font-medium tracking-[-0.02em] text-ivory"
               style={{
-                fontSize: 'clamp(1.95rem, 1.4rem + 2.15vw, 3.25rem)',
-                lineHeight: 1.1,
+                fontSize: 'clamp(2rem, 1.45rem + 2.3vw, 3.45rem)',
+                lineHeight: 1.08,
               }}
             >
               Travel is not just about where.{' '}
-              <span className="italic font-normal text-forest">
+              <span className="italic font-normal text-sand">
                 It&apos;s about how it makes you feel.
               </span>
             </h2>
           </div>
 
-          <div className="lg:col-span-4 reveal-item">
-            <p className="text-sm leading-relaxed text-charcoal-muted sm:text-base">
-              Choose a mood rather than a pin on a map. Select any chapter below to filter destinations tuned to that pace.
+          <div className="reveal-item lg:col-span-4">
+            <p className="text-sm leading-relaxed text-sand/85 sm:text-base">
+              Four immersive chapters shaped by pace, landscape, and atmosphere. Choose a mood to filter places tuned to that rhythm.
             </p>
           </div>
         </div>
 
-        {/* Staggered Editorial Diptych Layout */}
-        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-x-12 lg:gap-y-14">
+        {/* Immersive Image-Led Asymmetric Chapters */}
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {EXPERIENCE_THEMES.map((theme, index) => {
-            const isStaggered = index % 2 === 1;
-            const imageAspect =
-              index === 0 || index === 3 ? 'aspect-[5/4]' : 'aspect-[4/4.3]';
+            const isWide = index === 0 || index === 3;
+            const colSpan = isWide ? 'lg:col-span-7' : 'lg:col-span-5';
+            const aspectClass = isWide
+              ? 'aspect-[4/3.4] sm:aspect-[16/10]'
+              : 'aspect-[4/4.3] sm:aspect-[16/10] lg:aspect-[4/4.5]';
+            const staggerOffset = index === 1 || index === 3 ? 'lg:mt-10' : '';
 
             return (
               <article
                 key={theme.id}
-                className={`group reveal-item flex flex-col border-b border-charcoal/12 pb-8 ${
-                  isStaggered ? 'md:mt-12' : ''
-                }`}
+                style={{ '--reveal-delay': `${index * 80}ms` } as React.CSSProperties}
+                className={`group reveal-item flex flex-col ${colSpan} ${staggerOffset}`}
               >
-                <div className="mb-3 flex items-baseline justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal-muted">
-                  <span className="shrink-0 whitespace-nowrap text-forest">
+                <div className="mb-3 flex items-baseline justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-sand/80">
+                  <span className="shrink-0 whitespace-nowrap text-coral">
                     CHAPTER {theme.index}
                   </span>
                   <span className="text-right">{theme.accentNote}</span>
                 </div>
 
                 <div
-                  className={`relative overflow-hidden border border-charcoal/12 bg-sand/40 ${imageAspect}`}
+                  className={`reveal-clip relative overflow-hidden border border-ivory/15 bg-forest-dark ${aspectClass}`}
                 >
                   <EditorialImage
                     src={theme.image}
                     alt={theme.imageAlt}
-                    width={1100}
+                    width={1200}
                     height={900}
-                    className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
-                </div>
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-forest-dark/85 via-forest-dark/20 to-transparent"
+                  />
 
-                <div className="mt-6 flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
-                  <div className="max-w-md">
-                    <h3 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                    <h3 className="font-serif text-3xl font-medium text-ivory sm:text-4xl">
                       {theme.title}
                     </h3>
-                    <p className="mt-1 text-sm font-semibold text-forest">
+                    <p className="mt-1 text-sm font-medium text-coral">
                       {theme.subtitle}
                     </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted">
-                      {theme.description}
-                    </p>
                   </div>
+                </div>
+
+                <div className="mt-5 flex flex-col items-start gap-4 border-b border-ivory/15 pb-7">
+                  <p className="max-w-lg text-sm leading-relaxed text-sand/85 sm:text-base">
+                    {theme.description}
+                  </p>
 
                   <button
                     type="button"
                     onClick={() => onExploreTheme(theme.categoryFilter)}
-                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 self-start border border-charcoal/20 bg-ivory px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:border-forest hover:bg-forest hover:text-ivory xl:self-end cursor-pointer"
+                    className="group/btn inline-flex shrink-0 whitespace-nowrap items-center gap-2 border border-ivory/30 bg-forest-dark/45 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:border-coral hover:bg-coral hover:text-charcoal cursor-pointer"
                   >
                     <span>Explore {theme.categoryFilter}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 text-coral transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 group-hover/btn:text-charcoal"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
               </article>

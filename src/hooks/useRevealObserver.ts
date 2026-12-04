@@ -1,13 +1,16 @@
 import { useEffect } from 'react';
 
 /**
- * Observes `.reveal-item` elements when the user has not requested reduced motion.
- * Elements stay visible by default; only off-screen items below the fold animate in gently.
+ * Observes `.reveal-item` and `.reveal-clip` elements when the user has not requested
+ * reduced motion. Uses generous positive rootMargin so elements reveal smoothly ahead of
+ * reaching the viewport center and never appear stuck blank during normal scrolling.
  */
 export function useRevealObserver(dependencyKey?: string) {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal-item'));
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>('.reveal-item, .reveal-clip')
+    );
 
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       items.forEach((el) => el.setAttribute('data-reveal', 'visible'));
@@ -24,12 +27,12 @@ export function useRevealObserver(dependencyKey?: string) {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.02, rootMargin: '160px 0px 140px 0px' }
     );
 
     items.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < viewportHeight * 0.95) {
+      if (rect.top < viewportHeight * 1.05) {
         el.setAttribute('data-reveal', 'visible');
       } else if (el.getAttribute('data-reveal') !== 'visible') {
         el.setAttribute('data-reveal', 'pending');

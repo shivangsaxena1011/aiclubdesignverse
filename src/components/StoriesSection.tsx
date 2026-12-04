@@ -15,19 +15,20 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
   return (
     <section
       id="stories"
-      className="border-b border-charcoal/12 bg-ivory py-16 sm:py-24 lg:py-28"
+      className="border-b border-charcoal/12 bg-ivory py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Magazine Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-charcoal/12 pb-8 md:flex-row md:items-end reveal-item">
           <div>
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-coral-dark">
-              03 · THE WANDERLY JOURNAL
+            <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-coral-dark">
+              <span className="inline-block h-[1px] w-7 bg-coral" aria-hidden="true" />
+              <span>03 · THE WANDERLY JOURNAL</span>
             </p>
             <h2
               className="font-serif font-medium tracking-[-0.02em] text-charcoal"
               style={{
-                fontSize: 'clamp(2rem, 1.45rem + 2.2vw, 3.35rem)',
+                fontSize: 'clamp(2.1rem, 1.45rem + 2.4vw, 3.55rem)',
                 lineHeight: 1.08,
               }}
             >
@@ -35,21 +36,21 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-relaxed text-charcoal-muted">
+          <p className="max-w-sm text-sm leading-relaxed text-charcoal-muted sm:text-base">
             Dispatches written on the road—celebrating light, stillness, and places that linger long after unpacking.
           </p>
         </div>
 
         {/* Lead Cover Feature */}
         {leadStory && (
-          <article className="group reveal-item mt-10 grid grid-cols-1 gap-8 border-b border-charcoal/12 pb-12 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="relative overflow-hidden border border-charcoal/12 bg-sand/40 aspect-[16/10] lg:col-span-7">
+          <article className="group reveal-item mt-12 grid grid-cols-1 gap-8 border-b border-charcoal/12 pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="reveal-clip relative overflow-hidden border border-charcoal/12 bg-sand/40 aspect-[16/10] lg:col-span-7">
               <EditorialImage
                 src={leadStory.image}
                 alt={leadStory.imageAlt}
                 width={1400}
                 height={875}
-                className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />
             </div>
 
@@ -86,11 +87,14 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectStory(leadStory)}
-                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:text-coral-dark sm:self-auto cursor-pointer"
+                  className="group/link inline-flex shrink-0 whitespace-nowrap items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:text-coral-dark sm:self-auto cursor-pointer"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Read dispatch</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </div>
@@ -107,18 +111,19 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
             return (
               <article
                 key={story.id}
+                style={{ '--reveal-delay': `${idx * 90}ms` } as React.CSSProperties}
                 className={`group reveal-item flex flex-col justify-between ${colClass}`}
               >
                 <div>
                   <div
-                    className={`relative overflow-hidden border border-charcoal/12 bg-sand/40 ${imgAspect}`}
+                    className={`reveal-clip relative overflow-hidden border border-charcoal/12 bg-sand/40 ${imgAspect}`}
                   >
                     <EditorialImage
                       src={story.image}
                       alt={story.imageAlt}
                       width={1200}
                       height={900}
-                      className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
 
@@ -146,10 +151,13 @@ export const StoriesSection: React.FC<StoriesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectStory(story)}
-                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 self-start text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:text-coral-dark sm:self-auto cursor-pointer"
+                    className="group/link inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 self-start text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:text-coral-dark sm:self-auto cursor-pointer"
                   >
                     <span>Read dispatch</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
               </article>

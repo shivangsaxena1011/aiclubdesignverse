@@ -1,9 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Compass, MapPin, Search, X } from 'lucide-react';
-import {
-  Destination,
-  DestinationCategory,
-} from '../data/wanderlyData';
+import { Destination, DestinationCategory } from '../data/wanderlyData';
 import { EditorialImage } from './EditorialImage';
 
 interface DestinationsSectionProps {
@@ -41,36 +38,36 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
   return (
     <section
       id="destinations"
-      className="border-b border-charcoal/12 bg-ivory py-16 sm:py-24 lg:py-28"
+      className="border-b border-charcoal/12 bg-ivory py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="grid grid-cols-1 gap-8 border-b border-charcoal/12 pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7 reveal-item">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-coral-dark">
-              01 · CURATED PLACES
+          <div className="reveal-item lg:col-span-7">
+            <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-coral-dark">
+              <span className="inline-block h-[1px] w-7 bg-coral" aria-hidden="true" />
+              <span>01 · CURATED PLACES</span>
             </p>
             <h2
               className="font-serif font-medium tracking-[-0.02em] text-charcoal"
               style={{
-                fontSize: 'clamp(2rem, 1.45rem + 2.2vw, 3.35rem)',
-                lineHeight: 1.08,
+                fontSize: 'clamp(2.1rem, 1.45rem + 2.5vw, 3.65rem)',
+                lineHeight: 1.06,
               }}
             >
               Where will curiosity take you?
             </h2>
           </div>
 
-          <div className="lg:col-span-5 reveal-item">
+          <div className="reveal-item lg:col-span-5">
             <p className="text-base leading-relaxed text-charcoal-muted sm:text-lg">
-              From quiet coastal mornings to adventures above the clouds.
+              From quiet coastal mornings to adventures above the clouds. Select any destination to inspect its seasonal field dossier.
             </p>
           </div>
         </div>
 
         {/* Filter & Search Toolbar */}
         <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          {/* Category Filters */}
           <div
             role="group"
             aria-label="Filter destinations by category"
@@ -84,7 +81,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => onCategoryChange(category)}
-                  className={`min-h-[38px] border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  className={`min-h-[40px] border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 cursor-pointer ${
                     isActive
                       ? 'border-forest bg-forest text-ivory'
                       : 'border-charcoal/20 bg-transparent text-charcoal hover:border-forest hover:text-forest'
@@ -96,7 +93,6 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
             })}
           </div>
 
-          {/* Client-side Destination Search */}
           <div className="relative w-full lg:max-w-xs">
             <label htmlFor="destination-search" className="visually-hidden">
               Search destinations by place, country, or mood
@@ -111,7 +107,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search city, country, landscape..."
-              className="w-full border border-charcoal/20 bg-ivory-deep/60 py-2.5 pl-10 pr-9 text-sm text-charcoal placeholder:text-charcoal-muted/75 transition-colors focus:border-forest focus:bg-ivory"
+              className="w-full border border-charcoal/20 bg-ivory-deep/70 py-2.5 pl-10 pr-9 text-sm text-charcoal placeholder:text-charcoal-muted/75 transition-colors focus:border-forest focus:bg-ivory"
             />
             {searchQuery && (
               <button
@@ -148,7 +144,7 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
           )}
         </div>
 
-        {/* Asymmetric Editorial Grid (lg:items-start prevents blank stretching voids) */}
+        {/* Asymmetric Cinematic Gallery */}
         {destinations.length === 0 ? (
           <div className="mt-10 border border-charcoal/15 bg-ivory-deep/70 p-10 text-center sm:p-16">
             <Compass className="mx-auto h-7 w-7 text-forest" aria-hidden="true" />
@@ -161,155 +157,163 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="mt-6 bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-forest-dark cursor-pointer"
+              className="mt-6 bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-forest-mid cursor-pointer"
             >
               View all destinations
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:gap-y-12">
+          <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-8">
             {destinations.map((dest, idx) => {
-              const isFullCatalogue = destinations.length === 5;
-              const isPanoramicSplit =
-                (isFullCatalogue && idx === 4) || destinations.length === 1;
+              const isCentrepiece = idx === 0;
+              const staggerStyle = {
+                '--stagger-delay': `${idx * 55}ms`,
+              } as React.CSSProperties;
 
-              if (isPanoramicSplit) {
+              if (isCentrepiece) {
                 return (
                   <article
-                    key={dest.id}
-                    className="group reveal-item border border-charcoal/12 bg-ivory-deep lg:col-span-12"
+                    key={`${dest.id}-${activeCategory}`}
+                    style={staggerStyle}
+                    className="filter-enter lg:col-span-12"
                   >
-                    <div className="grid grid-cols-1 lg:grid-cols-12">
-                      <div className="relative overflow-hidden bg-sand/40 aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+                    <button
+                      type="button"
+                      onClick={() => onSelectDestination(dest)}
+                      className="group relative block w-full overflow-hidden border border-charcoal/15 bg-forest-dark text-left cursor-pointer"
+                    >
+                      <div className="relative aspect-[4/4.3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[21/9] lg:min-h-[470px]">
                         <EditorialImage
                           src={dest.image}
                           fallbackSrc={dest.fallbackImage}
                           alt={dest.imageAlt}
                           objectPosition={dest.objectPosition}
-                          width={1400}
+                          width={1600}
                           height={900}
-                          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          className="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-forest-dark/92 via-forest-dark/35 to-forest-dark/15 transition-opacity duration-500 group-hover:opacity-95"
                         />
                       </div>
 
-                      <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5 lg:p-11">
-                        <div>
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="inline-flex items-center gap-1.5 border border-forest/25 bg-ivory px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-forest">
-                              {dest.category}
-                            </span>
-                            <span className="text-[11px] font-medium tracking-wider text-charcoal-muted">
-                              {dest.coordinates}
-                            </span>
-                          </div>
+                      {/* Overlaid Editorial Content */}
+                      <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-9 lg:p-12">
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="border border-ivory/35 bg-forest-dark/65 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory backdrop-blur-xs">
+                            {dest.category} · FEATURED CENTREPIECE
+                          </span>
+                          <span className="hidden text-[11px] font-medium tracking-[0.16em] text-sand/90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:inline-block sm:translate-y-1">
+                            {dest.coordinates} · {dest.bestSeason}
+                          </span>
+                        </div>
 
-                          <div className="mt-6 flex items-baseline justify-between gap-4 border-b border-charcoal/12 pb-4">
-                            <h3 className="font-serif text-3xl font-medium text-charcoal sm:text-4xl">
+                        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+                          <div className="lg:col-span-7">
+                            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-coral">
+                              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>
+                                {dest.country} · {dest.regionLabel}
+                              </span>
+                            </div>
+                            <h3 className="mt-2 font-serif text-4xl font-medium text-ivory transition-transform duration-500 group-hover:-translate-y-1 sm:text-5xl lg:text-6xl">
                               {dest.name}
                             </h3>
-                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-charcoal-muted">
-                              <MapPin className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
-                              {dest.country}
-                            </span>
+                            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-ivory/85 sm:text-base">
+                              {dest.experience} {dest.editorialLead}
+                            </p>
                           </div>
 
-                          <p className="mt-5 text-base font-medium text-forest">
-                            {dest.experience}
-                          </p>
-                          <p className="mt-3 text-sm leading-relaxed text-charcoal-muted">
-                            {dest.description}
-                          </p>
-                        </div>
-
-                        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-charcoal/12 pt-5">
-                          <span className="text-xs text-charcoal-muted">
-                            Best season: <strong className="text-charcoal">{dest.bestSeason}</strong>
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onSelectDestination(dest)}
-                            className="inline-flex shrink-0 items-center gap-2 bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-dark cursor-pointer"
-                          >
-                            <span>Discover destination</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
-                          </button>
+                          <div className="flex items-center justify-start lg:col-span-5 lg:justify-end">
+                            <span className="inline-flex items-center gap-2.5 border border-ivory/40 bg-forest-dark/50 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory backdrop-blur-xs transition-all duration-300 group-hover:border-coral group-hover:bg-coral group-hover:text-charcoal">
+                              <span>Discover destination</span>
+                              <ArrowUpRight
+                                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    </button>
                   </article>
                 );
               }
 
-              const isWide = idx === 0 || idx === 3;
+              // Asymmetric companion proportions for items 1..4
+              const isWide = idx === 1 || idx === 4;
               const spanClass = isWide ? 'lg:col-span-7' : 'lg:col-span-5';
               const aspectClass = isWide
-                ? 'aspect-[4/3] sm:aspect-[16/10]'
-                : 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5]';
-              const staggerClass =
-                isFullCatalogue && idx === 1
-                  ? 'lg:mt-8'
-                  : isFullCatalogue && idx === 3
-                  ? 'lg:mt-6'
-                  : '';
-              const surfaceClass =
-                idx === 3 ? 'bg-ivory-deep p-5 sm:p-6 border border-charcoal/12' : '';
+                ? 'aspect-[4/3.5] sm:aspect-[16/10]'
+                : 'aspect-[4/4.3] sm:aspect-[16/10] lg:aspect-[4/4.6]';
 
               return (
                 <article
-                  key={dest.id}
-                  className={`group reveal-item flex flex-col ${spanClass} ${staggerClass} ${surfaceClass}`}
+                  key={`${dest.id}-${activeCategory}`}
+                  style={staggerStyle}
+                  className={`filter-enter ${spanClass}`}
                 >
-                  <div className={`relative overflow-hidden border border-charcoal/12 bg-sand/40 ${aspectClass}`}>
-                    <EditorialImage
-                      src={dest.image}
-                      fallbackSrc={dest.fallbackImage}
-                      alt={dest.imageAlt}
-                      objectPosition={dest.objectPosition}
-                      width={1200}
-                      height={900}
-                      className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute left-4 top-4 border border-ivory/40 bg-forest/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory">
-                      {dest.category}
-                    </span>
-                  </div>
-
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <h3 className="font-serif text-2xl font-medium text-charcoal sm:text-3xl">
-                      {dest.name}
-                    </h3>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-charcoal-muted">
-                      <MapPin className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
-                      {dest.country}
-                    </span>
-                  </div>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted sm:text-base">
-                    {dest.experience}
-                  </p>
-
-                  {isWide && (
-                    <p className="mt-2 text-sm leading-relaxed text-charcoal/75">
-                      {dest.editorialLead}
-                    </p>
-                  )}
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-charcoal/12 pt-4">
-                    <span className="text-[11px] uppercase tracking-[0.15em] text-charcoal-muted">
-                      {dest.regionLabel}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onSelectDestination(dest)}
-                      className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:text-coral-dark cursor-pointer"
-                    >
-                      <span>Discover destination</span>
-                      <ArrowUpRight
-                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
+                  <button
+                    type="button"
+                    onClick={() => onSelectDestination(dest)}
+                    className="group relative block w-full overflow-hidden border border-charcoal/15 bg-forest-dark text-left cursor-pointer"
+                  >
+                    <div className={`relative w-full overflow-hidden ${aspectClass}`}>
+                      <EditorialImage
+                        src={dest.image}
+                        fallbackSrc={dest.fallbackImage}
+                        alt={dest.imageAlt}
+                        objectPosition={dest.objectPosition}
+                        width={1200}
+                        height={900}
+                        className="transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       />
-                    </button>
-                  </div>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-forest-dark/92 via-forest-dark/30 to-forest-dark/10 transition-opacity duration-500 group-hover:opacity-95"
+                      />
+                    </div>
+
+                    {/* Card Overlay Typography & Hover-Revealed Metadata */}
+                    <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-7">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="border border-ivory/35 bg-forest-dark/65 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-xs">
+                          {dest.category}
+                        </span>
+                        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-sand/90 transition-all duration-300 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+                          {dest.coordinates}
+                        </span>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-coral">
+                          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{dest.country}</span>
+                        </div>
+
+                        <div className="mt-1.5 flex items-end justify-between gap-4">
+                          <h3 className="font-serif text-3xl font-medium text-ivory transition-transform duration-500 group-hover:-translate-y-0.5 sm:text-4xl">
+                            {dest.name}
+                          </h3>
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-ivory/35 bg-forest-dark/45 text-ivory transition-all duration-300 group-hover:border-coral group-hover:bg-coral group-hover:text-charcoal">
+                            <ArrowUpRight
+                              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+
+                        <p className="mt-2 max-w-md text-sm leading-relaxed text-ivory/85">
+                          {dest.experience}
+                        </p>
+
+                        <p className="mt-2 hidden text-xs leading-relaxed text-sand/85 transition-all duration-500 sm:block sm:max-h-0 sm:overflow-hidden sm:opacity-0 sm:group-hover:max-h-16 sm:group-hover:opacity-100">
+                          {dest.editorialLead}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
                 </article>
               );
             })}

@@ -51,14 +51,14 @@ export interface TravelStory {
 
 export const HERO_DATA = {
   eyebrow: 'EDITION 04 · CURATED DISPATCH',
-  headline: 'Somewhere beyond the ordinary.',
+  headline: 'Go where the feeling takes you.',
   supportingCopy:
-    'Discover extraordinary places, meaningful experiences and journeys that stay with you long after you return.',
+    'The world is waiting beyond the familiar. Discover extraordinary destinations and experiences that become unforgettable memories.',
   primaryCta: 'Explore destinations',
   secondaryCta: 'Find your next escape',
   featuredLabel: 'OIA & AEGEAN COAST · GREECE',
   featuredImage:
-    'https://images.unsplash.com/photo-1544413104-810918ba7416?auto=format&fit=crop&w=1600&q=85',
+    'https://images.unsplash.com/photo-1544413104-810918ba7416?auto=format&fit=crop&w=1800&q=85',
   featuredImageAlt:
     'Aerial view of sunlit whitewashed cliffside architecture overlooking deep blue Aegean waters in Oia, Santorini',
   metadataCard: {
@@ -170,7 +170,7 @@ export const DESTINATIONS: Destination[] = [
       'https://images.unsplash.com/photo-1687681188708-19ee3ce122fb?auto=format&fit=crop&w=1400&q=80',
     imageAlt:
       'Hot air balloons drifting above sculpted volcanic rock valleys and plateaus in Cappadocia at sunrise',
-    objectPosition: 'center 42%',
+    objectPosition: 'center 18%',
     coordinates: '38.6431° N, 34.8289° E',
     bestSeason: 'April – June & Sept – Oct',
     idealPace: '3 – 5 atmospheric days',

@@ -6,6 +6,7 @@ import {
   TravelStory,
 } from './data/wanderlyData';
 import { useRevealObserver } from './hooks/useRevealObserver';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DestinationsSection } from './components/DestinationsSection';
@@ -69,6 +70,8 @@ export function App() {
 
   return (
     <div className="min-h-dvh bg-ivory text-charcoal">
+      <ScrollProgress />
+
       <a
         href="#main-content"
         className="skip-link visually-hidden fixed left-4 top-4 z-50 bg-forest px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ivory shadow-lg"
@@ -82,6 +85,7 @@ export function App() {
         <HeroSection
           onOpenPlanner={() => openPlanner()}
           onInspectFeatured={() => openPlanner('chase-the-coast')}
+          onSelectDestination={setSelectedDestination}
         />
 
         <DestinationsSection

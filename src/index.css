@@ -3,8 +3,9 @@
 @theme {
   --color-ivory: #F7F4EC;
   --color-ivory-deep: #EFEAE0;
-  --color-forest: #173D35;
-  --color-forest-dark: #102B25;
+  --color-forest: #102B25;
+  --color-forest-mid: #173D35;
+  --color-forest-dark: #0A1D19;
   --color-coral: #E97853;
   --color-coral-dark: #C85A36;
   --color-sand: #D9CBB7;
@@ -71,19 +72,19 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(16, 43, 37, 0.58);
-  backdrop-filter: blur(4px);
+  background-color: rgba(10, 29, 25, 0.66);
+  backdrop-filter: blur(5px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.editorial-dialog {
     opacity: 0;
-    transform: translateY(12px) scale(0.99);
+    transform: translateY(16px) scale(0.985);
     transition:
-      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      overlay 0.28s ease-out,
-      display 0.28s ease-out;
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.32s ease-out,
+      display 0.32s ease-out;
     transition-behavior: allow-discrete;
   }
 
@@ -95,16 +96,16 @@ dialog::backdrop {
   @starting-style {
     dialog.editorial-dialog[open] {
       opacity: 0;
-      transform: translateY(12px) scale(0.99);
+      transform: translateY(16px) scale(0.985);
     }
   }
 
   dialog.editorial-dialog::backdrop {
     opacity: 0;
     transition:
-      opacity 0.28s ease-out,
-      overlay 0.28s ease-out,
-      display 0.28s ease-out;
+      opacity 0.32s ease-out,
+      overlay 0.32s ease-out,
+      display 0.32s ease-out;
     transition-behavior: allow-discrete;
   }
 
@@ -119,23 +120,117 @@ dialog::backdrop {
   }
 }
 
-/* Scroll reveal animation: defaults to visible unless JS marks pending, only animates with no-preference */
+/* ==================================================
+   WANDERLY 2.0 MOTION DESIGN SYSTEM
+   ================================================== */
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroPhotoReveal {
+    from {
+      clip-path: inset(4% 4% 4% 4%);
+      transform: scale(1.07);
+    }
+    to {
+      clip-path: inset(0% 0% 0% 0%);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes scrollLinePulse {
+    0%, 100% {
+      transform: scaleY(0.5);
+      opacity: 0.45;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes filterCardIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-enter {
+    opacity: 0;
+    animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  .hero-photo-enter {
+    animation: heroPhotoReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .scroll-pulse-line {
+    transform-origin: top center;
+    animation: scrollLinePulse 2.2s ease-in-out infinite;
+  }
+
+  .filter-enter {
+    animation: filterCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--stagger-delay, 0ms);
+  }
+
+  /* Scroll-triggered section & card reveals */
   .reveal-item[data-reveal="pending"] {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
 
   .reveal-item[data-reveal="visible"] {
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
   }
-}
 
-/* Editorial hairlines & custom scrollbar */
-.editorial-rule {
-  border-color: rgba(37, 41, 35, 0.14);
+  /* Clip-path image reveal on scroll */
+  .reveal-clip[data-reveal="pending"] {
+    clip-path: inset(8% 0% 8% 0%);
+    opacity: 0.4;
+  }
+
+  .reveal-clip[data-reveal="visible"] {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transition:
+      clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  /* Scroll-driven top progress bar using native CSS timeline when supported */
+  @supports (animation-timeline: scroll()) {
+    @keyframes scrollProgressGrow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-native {
+      transform-origin: left center;
+      animation: scrollProgressGrow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 }
