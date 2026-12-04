@@ -108,7 +108,7 @@ export const EscapePlannerModal: React.FC<EscapePlannerModalProps> = ({
                     </span>
                     <span
                       className={`text-[10px] uppercase tracking-[0.14em] ${
-                        active ? 'text-sand/85' : 'text-charcoal-muted'
+                        active ? 'text-ivory/85' : 'text-charcoal-muted'
                       }`}
                     >
                       {theme.categoryFilter}
@@ -119,7 +119,7 @@ export const EscapePlannerModal: React.FC<EscapePlannerModalProps> = ({
                   </p>
                   <p
                     className={`mt-1 text-xs leading-relaxed ${
-                      active ? 'text-sand/90' : 'text-charcoal-muted'
+                      active ? 'text-ivory/90' : 'text-charcoal-muted'
                     }`}
                   >
                     {theme.subtitle}

@@ -33,25 +33,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPlanner }) => {
   }, []);
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-
-    const sectionEls = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActiveSection('');
+        return;
+      }
+      const probeY = window.innerHeight * 0.38;
+      let current = '';
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > 100) {
+          current = link.id;
         }
-      },
-      { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    sectionEls.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    return () => window.removeEventListener('scroll', updateActive);
   }, []);
 
   const handleMobileNavClick = (href: string) => {
