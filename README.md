@@ -2,7 +2,7 @@
 
 > *WANDERLY — Find the place that feels like you.*
 
-Built for **Designverse 2026 (Round 1 — PS 02: Travel & Tourism)**.
+Built for **Designverse 2026 (Round 1 — PS 02: Travel & Tourism)** by **Team Shankh** (Shivang & Shivansh).
 
 ## Tech Stack
 - **React 19** + **TypeScript**

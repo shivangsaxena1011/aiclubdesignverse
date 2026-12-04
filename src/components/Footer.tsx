@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Copyright Row */}
         <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-sand/65 sm:flex-row sm:items-center">
           <p>© 2026 WANDERLY. Editorial Travel Discovery.</p>
-          <p>Designed for Designverse 2026 · PS 02</p>
+          <p>Designed by Team Shankh — Shivang &amp; Shivansh · Designverse 2026 (PS 02)</p>
         </div>
       </div>
     </footer>
