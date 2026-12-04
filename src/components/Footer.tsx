@@ -1,7 +1,7 @@
 import React from 'react';
 import { Compass, Globe, Instagram, Mail } from 'lucide-react';
 import { DestinationCategory, EXPERIENCE_THEMES } from '../data/wanderlyData';
-import { CompassMark } from './CompassMark';
+import { WanderlyLogo } from './WanderlyLogo';
 
 interface FooterProps {
   onSelectExperience: (category: DestinationCategory) => void;
@@ -20,13 +20,10 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="md:col-span-5">
             <a
               href="#top"
-              className="inline-flex items-center gap-2.5 text-ivory transition-opacity hover:opacity-85"
+              className="group inline-flex items-center text-ivory transition-opacity hover:opacity-90"
               aria-label="Back to top of WANDERLY"
             >
-              <CompassMark className="h-6 w-6 text-ivory" />
-              <span className="font-serif text-lg font-semibold uppercase tracking-[0.22em]">
-                WANDERLY
-              </span>
+              <WanderlyLogo size="lg" showTagline />
             </a>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sand/80">

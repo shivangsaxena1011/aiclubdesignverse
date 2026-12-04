@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { CompassMark } from './CompassMark';
+import { WanderlyLogo } from './WanderlyLogo';
 import { useEditorialDialog } from '../hooks/useEditorialDialog';
 
 interface NavbarProps {
@@ -74,18 +74,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPlanner }) => {
         }`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
-          {/* Brand Wordmark + Compass Symbol */}
+          {/* Brand Wordmark + Compass Emblem */}
           <a
             href="#top"
-            className={`group inline-flex shrink-0 items-center gap-2.5 transition-colors ${
+            className={`group inline-flex shrink-0 items-center transition-colors ${
               scrolled ? 'text-forest' : 'text-ivory'
             }`}
             aria-label="WANDERLY home"
           >
-            <CompassMark className="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />
-            <span className="font-serif text-lg font-semibold uppercase tracking-[0.22em]">
-              WANDERLY
-            </span>
+            <WanderlyLogo size="md" showTagline />
           </a>
 
           {/* Center Navigation */}
@@ -161,11 +158,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPlanner }) => {
         <div className="flex h-full flex-col justify-between px-6 py-6">
           <div>
             <div className="flex items-center justify-between border-b border-charcoal/12 pb-5">
-              <div className="inline-flex items-center gap-2.5 text-forest">
-                <CompassMark className="h-5 w-5" />
-                <span className="font-serif text-base font-semibold uppercase tracking-[0.22em]">
-                  WANDERLY
-                </span>
+              <div className="text-forest">
+                <WanderlyLogo size="sm" />
               </div>
               <button
                 type="button"
